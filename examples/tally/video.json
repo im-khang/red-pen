@@ -1,0 +1,3 @@
+{ "handle": "@imkhang", "before": "My agent invented 42,000 users.", "after": "Same page, after the red pen.", "end": "26 red marks. Then zero.",
+  "stops": [ {"kind":"claim","pick":[1],"note":"says who?"}, {"kind":"claim","pick":[2,3,4,5,6],"note":"The Verge? really?"}, {"kind":"claim","pick":[7,8,9,10],"note":"the app doesn't exist"},
+             {"kind":"claim","pick":[11,12,13],"note":"who gave these stars?","hold":1.8}, {"kind":"same-cards","note":"same card, six times"} ] }

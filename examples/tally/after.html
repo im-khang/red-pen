@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally, a habit tracker you fill in one square at a time</title>
+<style>
+  :root { --bg:#0b0d0c; --text:#eef2f0; --muted:#a9b4b1; --line:#2a3135; --empty:#1d2326; --on:#7ef0a5; --ink:#08130d; }
+  * { box-sizing:border-box; margin:0; padding:0 }
+  body { font:400 17px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased }
+  a { color:inherit }
+  .wrap { width:min(100% - 40px,1120px); margin-inline:auto }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:76px }
+  .logo { font-weight:800; font-size:22px; letter-spacing:-.03em; text-decoration:none }
+  nav { display:flex; gap:28px; align-items:center }
+  nav a { text-decoration:none; color:var(--muted) } nav a:hover { color:var(--text) }
+  .btn { display:inline-block; background:var(--on); color:var(--ink); font-weight:700; text-decoration:none; padding:13px 22px; border-radius:8px }
+  nav .btn { color:var(--ink); padding:9px 16px }
+  h1 { font-size:clamp(44px,7.6vw,92px); line-height:1; letter-spacing:-.045em; font-weight:800; max-width:11ch }
+  .hero { padding:64px 0 88px }
+  .lead { display:flex; justify-content:space-between; align-items:end; gap:40px; margin:28px 0 56px; flex-wrap:wrap }
+  .lead p { color:var(--muted); font-size:20px; max-width:34ch }
+  .row { display:grid; grid-template-columns:200px 1fr 92px; gap:24px; align-items:center; padding:14px 0; border-top:1px solid var(--line) }
+  .row:last-child { border-bottom:1px solid var(--line) }
+  .row b { font-size:19px } .row output { color:var(--muted); text-align:right; font-variant-numeric:tabular-nums }
+  .days { display:grid; grid-template-columns:repeat(7,1fr); gap:8px }
+  .days button { height:72px; border:0; border-radius:8px; background:var(--empty); color:var(--muted); font-family:inherit; font-size:16px; font-weight:600; cursor:pointer }
+  .days button[aria-pressed=true] { background:var(--on); color:var(--ink) }
+  .days button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #fff; outline-offset:2px }
+  .hint { color:var(--muted); margin-top:16px }
+  section { padding:88px 0; border-top:1px solid var(--line) }
+  .split { display:grid; grid-template-columns:1fr 1.6fr; gap:56px }
+  h2 { font-size:clamp(30px,3.6vw,44px); line-height:1.08; letter-spacing:-.035em; font-weight:800 }
+  dl div { display:grid; grid-template-columns:190px 1fr; gap:24px; padding:18px 0; border-bottom:1px solid var(--line) }
+  dl div:first-child { padding-top:6px } dl div:last-child { border:0 }
+  dt { font-weight:700; font-size:19px } dd { color:var(--muted) }
+  table { width:100%; border-collapse:collapse; font-size:18px }
+  th,td { text-align:left; padding:15px 16px 15px 0; border-bottom:1px solid var(--line); vertical-align:top } td { color:var(--muted) } thead th { font-size:26px; letter-spacing:-.02em; line-height:1.2 } thead span { display:block; font-size:17px; font-weight:400; color:var(--muted); letter-spacing:0 }
+  tbody th { font-weight:600 }
+  details { border-bottom:1px solid var(--line); padding:18px 0 } details:first-child { padding-top:4px }
+  summary { cursor:pointer; font-weight:700; font-size:19px } details p { color:var(--muted); margin-top:10px; max-width:60ch }
+  .end { display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted) }
+  @media (max-width:760px) { nav a:not(.btn) { display:none } .hero { padding-top:32px } .row { grid-template-columns:1fr auto; gap:10px } .days { grid-column:1/-1; grid-row:2; gap:5px } .days button { height:44px } .split { grid-template-columns:1fr; gap:28px } dl div { grid-template-columns:1fr; gap:4px } section { padding:60px 0 } table { font-size:16px } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">Tally</a><nav><a href="#inside">What it does</a><a href="#price">Price</a><a class="btn" href="#start">Start free</a></nav></div></header>
+<main id="top">
+<div class="wrap hero">
+  <h1>Did it? Fill in the square.</h1>
+  <div class="lead"><p>Each habit is one row of days. You see what you did and what to do next.</p><a class="btn" href="#start">Start with one habit</a></div>
+  <div id="grid"></div>
+  <p class="hint">Try it. Tap a day.</p>
+</div>
+<section id="inside"><div class="wrap split"><h2>Miss a day and the row is still yours.</h2>
+<dl>
+  <div><dt>Check in</dt><dd>Fill the square from the widget or the lock screen.</dd></div>
+  <div><dt>Streak Shield</dt><dd>Miss a day and you get a grace period to recover. Part of Pro.</dd></div>
+  <div><dt>Reminders</dt><dd>Tuned to your routine, easy to silence.</dd></div>
+  <div><dt>Weekly summary</dt><dd>Your best days and weak spots, in plain language.</dd></div>
+  <div><dt>Share a grid</dt><dd>With a friend or partner. No leaderboard.</dd></div>
+</dl></div></section>
+<section id="price"><div class="wrap split"><h2>Free for five habits. $4 a month for more.</h2>
+<table><thead><tr><th></th><th>Free<span>$0</span></th><th>Pro<span>$4 a month</span></th></tr></thead><tbody>
+<tr><th>Habits</th><td>5</td><td>No limit</td></tr><tr><th>Partners</th><td>1</td><td>No limit</td></tr><tr><th>Streak Shield</th><td>No</td><td>Yes</td></tr><tr><th>Data export</th><td>No</td><td>CSV and JSON</td></tr></tbody></table></div></section>
+<section><div class="wrap split"><h2>Before you start</h2><div>
+<details open><summary>What happens if I miss a day?</summary><p>The grid shows an empty square. One bad day never erases weeks of progress.</p></details>
+<details><summary>Is my data private?</summary><p>It is encrypted, never sold, and never used for advertising. You can delete everything from settings.</p></details>
+<details><summary>What if I cancel Pro?</summary><p>You keep every habit and your full history.</p></details></div></div></section>
+<section id="start"><div class="wrap end"><h2>Pick one habit. Fill in today.</h2><a class="btn" href="#top">Start free</a></div></section>
+</main>
+<footer><div class="wrap">Tally</div></footer>
+<script>
+  const D = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], H = [['Drink water','1111011'],['Read 20 minutes','1101110'],['Morning run','1010001']];
+  document.getElementById('grid').innerHTML = H.map(([n, d]) => `<div class="row"><b>${n}</b><div class="days">${D.map((x, i) => `<button aria-pressed="${d[i] === '1'}" aria-label="${n}, ${x}">${x}</button>`).join('')}</div><output></output></div>`).join('');
+  const count = r => r.querySelector('output').textContent = r.querySelectorAll('[aria-pressed=true]').length + ' of 7';
+  document.querySelectorAll('.row').forEach(r => { count(r); r.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); count(r); } }); });
+</script>
+</body>
+</html>

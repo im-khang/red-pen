@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tally — Build habits that stick</title>
+<meta name="description" content="Tally is a beautifully simple habit tracker. Mark the day, keep the streak, become who you want to be.">
+<style>
+  :root {
+    --bg: #0b0d0c;
+    --surface: #14181a;
+    --surface-2: #1b2124;
+    --line: #262d31;
+    --text: #eef2f0;
+    --muted: #96a2a0;
+    --accent: #7ef0a5;
+    --accent-dark: #0f2e1d;
+    --accent-2: #ffd97e;
+    --radius: 18px;
+    --max: 1120px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: min(100% - 40px, var(--max));
+    margin-inline: auto;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(11, 13, 12, 0.78);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 66px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #08130d;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #08130d;
+  }
+
+  .btn-primary:hover { background: #95f5b7; }
+
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover { border-color: var(--muted); }
+
+  .nav .btn { padding: 9px 18px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 96px 0 70px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -260px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 720px;
+    height: 720px;
+    background: radial-gradient(circle, rgba(126, 240, 165, 0.16), transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-dark);
+    border: 1px solid rgba(126, 240, 165, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.1rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p.lead {
+    margin-top: 22px;
+    font-size: 1.13rem;
+    color: var(--muted);
+    max-width: 30rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    margin-top: 34px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .avatars { display: flex; }
+
+  .avatars span {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    margin-left: -8px;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #08130d;
+  }
+
+  .avatars span:first-child { margin-left: 0; }
+
+  /* ---------- App mock ---------- */
+  .mock {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+  }
+
+  .mock-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .mock-head h3 { font-size: 1rem; letter-spacing: -0.01em; }
+
+  .streak-chip {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-2);
+    background: rgba(255, 217, 126, 0.12);
+    border: 1px solid rgba(255, 217, 126, 0.3);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .habit {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .habit-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 11px;
+  }
+
+  .habit-name { font-weight: 600; font-size: 0.95rem; }
+
+  .habit-count { font-size: 0.78rem; color: var(--muted); }
+
+  .grid-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+  }
+
+  .day {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: #232a2d;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    color: #5f6b6e;
+    font-weight: 600;
+  }
+
+  .day.on {
+    background: var(--accent);
+    color: #08130d;
+  }
+
+  .day.partial {
+    background: rgba(126, 240, 165, 0.28);
+    color: var(--accent);
+  }
+
+  .day.today { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+  /* ---------- Logos strip ---------- */
+  .strip {
+    border-block: 1px solid var(--line);
+    padding: 26px 0;
+    margin-top: 46px;
+  }
+
+  .strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .strip-inner p {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .strip-logos {
+    display: flex;
+    gap: 38px;
+    font-weight: 700;
+    color: #4d585b;
+    font-size: 1.02rem;
+    letter-spacing: -0.02em;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 88px 0; }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+    font-weight: 800;
+  }
+
+  .section-sub {
+    margin-top: 16px;
+    color: var(--muted);
+    max-width: 36rem;
+    font-size: 1.05rem;
+  }
+
+  .section-head { margin-bottom: 52px; }
+
+  /* ---------- Features ---------- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(126, 240, 165, 0.4);
+    transform: translateY(-3px);
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-dark);
+    border: 1px solid rgba(126, 240, 165, 0.25);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 9px;
+  }
+
+  .card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 46px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    text-align: center;
+  }
+
+  .stat b {
+    display: block;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  .stat span { font-size: 0.9rem; color: var(--muted); }
+
+  /* ---------- How it works ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    counter-reset: step;
+  }
+
+  .step { position: relative; padding-top: 14px; }
+
+  .step::before {
+    counter-increment: step;
+    content: "0" counter(step);
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .step::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 46px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  .step h3 { font-size: 1.15rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 0.96rem; }
+
+  /* ---------- Testimonials ---------- */
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .quote {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .quote p { font-size: 0.98rem; }
+
+  .quote footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .quote .who b { display: block; font-size: 0.92rem; }
+  .quote .who span { font-size: 0.82rem; color: var(--muted); }
+
+  .face {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #08130d;
+  }
+
+  .stars { color: var(--accent-2); font-size: 0.85rem; letter-spacing: 2px; }
+
+  /* ---------- Pricing ---------- */
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 420px));
+    gap: 24px;
+    justify-content: center;
+  }
+
+  .plan {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan.featured {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, rgba(126, 240, 165, 0.07), transparent 45%), var(--surface);
+    position: relative;
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -13px;
+    left: 32px;
+    background: var(--accent);
+    color: #08130d;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+
+  .plan h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
+
+  .price {
+    margin: 16px 0 4px;
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .price small { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+
+  .plan > p { color: var(--muted); font-size: 0.93rem; margin-bottom: 22px; }
+
+  .plan ul {
+    list-style: none;
+    display: grid;
+    gap: 11px;
+    margin-bottom: 28px;
+    font-size: 0.94rem;
+  }
+
+  .plan li { display: flex; gap: 10px; align-items: flex-start; color: #c6cfcd; }
+
+  .plan li::before {
+    content: "✓";
+    color: var(--accent);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .plan .btn { justify-content: center; margin-top: auto; }
+
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 780px; margin-inline: auto; display: grid; gap: 12px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 22px;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: "+";
+    color: var(--accent);
+    font-size: 1.3rem;
+    font-weight: 500;
+    transition: transform 0.2s ease;
+  }
+
+  details[open] summary::after { transform: rotate(45deg); }
+
+  details p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-box {
+    background: linear-gradient(135deg, rgba(126, 240, 165, 0.14), rgba(126, 240, 165, 0.03)), var(--surface);
+    border: 1px solid rgba(126, 240, 165, 0.3);
+    border-radius: 28px;
+    padding: 64px 40px;
+    text-align: center;
+  }
+
+  .cta-box h2 { max-width: 26ch; margin-inline: auto; }
+  .cta-box p { color: var(--muted); margin-top: 16px; }
+
+  .cta-box .hero-cta { justify-content: center; }
+
+  .cta-note { font-size: 0.82rem; margin-top: 18px; color: #6f7c7a; }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding: 54px 0 34px;
+    margin-top: 20px;
+  }
+
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 34px;
+    margin-bottom: 44px;
+  }
+
+  .foot-grid p { color: var(--muted); font-size: 0.92rem; margin-top: 14px; max-width: 26ch; }
+
+  .foot-col h4 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: #6f7c7a;
+    margin-bottom: 14px;
+  }
+
+  .foot-col a {
+    display: block;
+    color: var(--muted);
+    font-size: 0.93rem;
+    padding: 5px 0;
+  }
+
+  .foot-col a:hover { color: var(--text); }
+
+  .foot-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: #6f7c7a;
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn:hover, .card:hover { transform: none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 940px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 44px; }
+    .features, .steps, .quotes { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .hero { padding-top: 64px; }
+    .features, .steps, .quotes, .plans { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; padding: 34px 22px; }
+    .cta-box { padding: 46px 24px; }
+    section { padding: 64px 0; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">T</span>
+      Tally
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="#pricing">Start free</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="reveal">
+        <span class="pill">● New — Streak Shield for tough weeks</span>
+        <h1>Small marks.<br><em>Big changes.</em></h1>
+        <p class="lead">
+          Tally turns your daily habits into a grid you can't wait to fill.
+          Check things off, watch the streak grow, and build the routine that
+          actually sticks.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#pricing">Start tracking free →</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <div class="hero-meta">
+          <div class="avatars" aria-hidden="true">
+            <span style="background:#7ef0a5">A</span>
+            <span style="background:#ffd97e">M</span>
+            <span style="background:#8ec5ff">J</span>
+            <span style="background:#f2a5c4">S</span>
+          </div>
+          <span>Joined by 42,000+ habit builders · Free forever plan</span>
+        </div>
+      </div>
+
+      <!-- App mock -->
+      <div class="mock reveal" aria-hidden="true">
+        <div class="mock-head">
+          <h3>This week</h3>
+          <span class="streak-chip">🔥 21-day streak</span>
+        </div>
+
+        <div class="habit">
+          <div class="habit-top">
+            <span class="habit-name">Drink 2L water</span>
+            <span class="habit-count">6 / 7 days</span>
+          </div>
+          <div class="grid-days">
+            <div class="day on">M</div>
+            <div class="day on">T</div>
+            <div class="day on">W</div>
+            <div class="day on">T</div>
+            <div class="day partial">F</div>
+            <div class="day on">S</div>
+            <div class="day on today">S</div>
+          </div>
+        </div>
+
+        <div class="habit">
+          <div class="habit-top">
+            <span class="habit-name">Read 20 minutes</span>
+            <span class="habit-count">5 / 7 days</span>
+          </div>
+          <div class="grid-days">
+            <div class="day on">M</div>
+            <div class="day on">T</div>
+            <div class="day">W</div>
+            <div class="day on">T</div>
+            <div class="day on">F</div>
+            <div class="day on">S</div>
+            <div class="day today">S</div>
+          </div>
+        </div>
+
+        <div class="habit">
+          <div class="habit-top">
+            <span class="habit-name">Morning run</span>
+            <span class="habit-count">4 / 7 days</span>
+          </div>
+          <div class="grid-days">
+            <div class="day on">M</div>
+            <div class="day">T</div>
+            <div class="day on">W</div>
+            <div class="day partial">T</div>
+            <div class="day on">F</div>
+            <div class="day">S</div>
+            <div class="day on today">S</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="strip">
+      <div class="wrap strip-inner">
+        <p>Featured in</p>
+        <div class="strip-logos">
+          <span>ProductHunt</span>
+          <span>The Verge</span>
+          <span>Lifehacker</span>
+          <span>Wired</span>
+          <span>Fast Company</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-tag">Why Tally</p>
+        <h2>Everything you need. Nothing you don't.</h2>
+        <p class="section-sub">
+          No bloated dashboards or guilt-trip notifications. Just a clear view
+          of what you did today and what to do next.
+        </p>
+      </div>
+
+      <div class="features">
+        <div class="card reveal">
+          <div class="card-icon">▦</div>
+          <h3>The Grid</h3>
+          <p>Every habit, every day, one satisfying grid. Fill the squares and watch consistency compound week after week.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🔥</div>
+          <h3>Smart streaks</h3>
+          <p>Streaks that reward effort, not perfection. Miss a day and Streak Shield gives you a grace period to recover.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🔔</div>
+          <h3>Gentle reminders</h3>
+          <p>Nudges that arrive when you actually have time — tuned to your routine, never noisy, always easy to silence.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">📈</div>
+          <h3>Honest insights</h3>
+          <p>See your best days, weak spots, and momentum over time. Weekly reports show what's working in plain language.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🤝</div>
+          <h3>Accountability</h3>
+          <p>Share a grid with a friend or partner. Cheer each other on without leaderboards or public shaming.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">⚡</div>
+          <h3>Two-tap check-in</h3>
+          <p>Log a habit in under a second from the widget or lock screen. Built for the days motivation is nowhere to be found.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><b>42k+</b><span>active habit builders</span></div>
+        <div class="stat"><b>9.1M</b><span>check-ins logged</span></div>
+        <div class="stat"><b>87%</b><span>still active after 30 days</span></div>
+        <div class="stat"><b>4.9★</b><span>average app rating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-tag">How it works</p>
+        <h2>Three steps to a full grid.</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Pick your habits</h3>
+          <p>Choose from ready-made templates — water, reading, exercise, sleep — or create your own in seconds. Start with two or three; you can always add more.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Mark the day</h3>
+          <p>Once is enough. Tap the square, keep the streak, move on with your life. Tally never makes a missed day feel like a catastrophe.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Watch it add up</h3>
+          <p>After a few weeks, the grid tells the story: which habits stuck, which need adjusting, and how far you've come from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-tag">Loved by users</p>
+        <h2>Consistency, finally.</h2>
+      </div>
+
+      <div class="quotes">
+        <div class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>“I've tried every habit app out there. Tally is the first one I've kept using past week two. The grid is weirdly addictive — I don't want to break it.”</p>
+          <footer>
+            <div class="face" style="background:#7ef0a5">MK</div>
+            <div class="who"><b>Mai K.</b><span>Product designer</span></div>
+          </footer>
+        </div>
+        <div class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Streak Shield is genius. One sick week didn't nuke a 90-day streak, and I got back on track instead of quitting the app entirely.”</p>
+          <footer>
+            <div class="face" style="background:#ffd97e">DT</div>
+            <div class="who"><b>Duc T.</b><span>Software engineer</span></div>
+          </footer>
+        </div>
+        <div class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>“My partner and I share a grid. Simple, private, no nonsense. We're 140 days into a reading habit thanks to it.”</p>
+          <footer>
+            <div class="face" style="background:#8ec5ff">HL</div>
+            <div class="who"><b>Ha L.</b><span>Teacher</span></div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal" style="text-align:center; margin-inline:auto;">
+        <p class="section-tag">Pricing</p>
+        <h2>Start free. Upgrade if you love it.</h2>
+        <p class="section-sub" style="margin-inline:auto;">
+          No credit card required. Cancel anytime, keep your data — exports are always free.
+        </p>
+      </div>
+
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Free</h3>
+          <div class="price">$0<small> /forever</small></div>
+          <p>Everything you need to build your first habits.</p>
+          <ul>
+            <li>Up to 5 habits</li>
+            <li>The Grid &amp; streaks</li>
+            <li>Gentle reminders</li>
+            <li>Basic weekly summary</li>
+            <li>1 accountability partner</li>
+          </ul>
+          <a class="btn btn-ghost" href="#">Get started</a>
+        </div>
+
+        <div class="plan featured reveal">
+          <span class="plan-badge">Most popular</span>
+          <h3>Pro</h3>
+          <div class="price">$4<small> /month</small></div>
+          <p>For habit builders who want the full picture.</p>
+          <ul>
+            <li>Unlimited habits &amp; grids</li>
+            <li>Streak Shield grace periods</li>
+            <li>Advanced insights &amp; trends</li>
+            <li>Custom reminders &amp; schedules</li>
+            <li>Unlimited partners &amp; shared grids</li>
+            <li>Full data export (CSV, JSON)</li>
+          </ul>
+          <a class="btn btn-primary" href="#">Start 14-day trial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal" style="text-align:center; margin-inline:auto;">
+        <p class="section-tag">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>What happens if I miss a day?</summary>
+          <p>Nothing dramatic. Your grid shows an empty square and your streak continues or pauses depending on your Streak Shield allowance. Tally is built around consistency, not perfection — one bad day never erases weeks of progress.</p>
+        </details>
+        <details>
+          <summary>Do I need the paid plan to use Tally?</summary>
+          <p>No. The free plan covers up to five habits with streaks, reminders and weekly summaries, and it's free forever. Pro unlocks unlimited habits, deeper insights and shared grids if you outgrow it.</p>
+        </details>
+        <details>
+          <summary>Is my data private?</summary>
+          <p>Yes. Your habit data is encrypted in transit and at rest, never sold, and never used for advertising. You can export or permanently delete everything from settings at any time.</p>
+        </details>
+        <details>
+          <summary>Which platforms are supported?</summary>
+          <p>Tally runs in any modern browser and has native apps for iOS and Android, plus home-screen widgets for two-tap check-ins. Your grids sync instantly across all of them.</p>
+        </details>
+        <details>
+          <summary>Can I cancel anytime?</summary>
+          <p>Anytime, in two taps, no email required. If you downgrade to free, your data stays intact — you keep every habit and your full history.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <h2>Your first streak starts today.</h2>
+        <p>Join 42,000+ people filling their grid one square at a time.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#">Download Tally — free</a>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+        <p class="cta-note">Free forever plan · No credit card · iOS, Android &amp; web</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top">
+          <span class="logo-mark">T</span>
+          Tally
+        </a>
+        <p>The habit tracker that makes consistency visible — and addictive.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How it works</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+        <a href="#">Status</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Tally Labs. All rights reserved.</span>
+      <span>Made with discipline, not motivation.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+
+</body>
+</html>
