@@ -1,6 +1,6 @@
 # Red pen
 
-Give your coding agent a page. It marks it like a teacher, fixes it, and makes the before and after video.
+A free skill for Claude Code, Codex, OpenCode and other coding agents. Give your agent a page. It marks the page like a teacher, fixes it, and makes the before and after video.
 
 ![A page with 26 red marks next to the fixed page with none](docs/before-after.jpg)
 
@@ -14,7 +14,7 @@ You need [uv](https://docs.astral.sh/uv/), Google Chrome and ffmpeg. On a Mac: `
 npx skills add im-khang/red-pen
 ```
 
-Or copy this folder to the skills folder of your agent. Then ask:
+Or copy this folder to the skills folder of your agent: `~/.claude/skills/red-pen` for Claude Code, `~/.agents/skills/red-pen` for Codex and others. Then ask:
 
 > use red pen on http://localhost:3000
 
